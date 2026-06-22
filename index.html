@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepp Verma — Senior Android Engineer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #0A0A0F; color: #E8E8F0; line-height: 1.6; }
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(10,10,15,0.92); backdrop-filter: blur(12px); border-bottom: 0.5px solid rgba(255,255,255,0.08); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .nav-logo { font-size: 15px; font-weight: 600; color: #A78BFA; letter-spacing: -0.3px; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 13px; color: rgba(232,232,240,0.6); text-decoration: none; }
+  .nav-links a:hover { color: #E8E8F0; }
+  .hero { max-width: 900px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+  .eyebrow { font-size: 12px; font-weight: 500; color: #A78BFA; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero-title { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 700; line-height: 1.05; letter-spacing: -2px; color: #F0F0F8; margin-bottom: 1.5rem; }
+  .hero-title span { color: #A78BFA; }
+  .hero-sub { font-size: 1.05rem; color: rgba(232,232,240,0.55); max-width: 580px; margin-bottom: 2.5rem; line-height: 1.7; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
+  .tag { font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 100px; border: 0.5px solid rgba(167,139,250,0.3); color: rgba(167,139,250,0.8); background: rgba(167,139,250,0.06); }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary { padding: 10px 24px; background: #A78BFA; color: #0A0A0F; font-size: 14px; font-weight: 600; border-radius: 8px; text-decoration: none; }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-outline { padding: 10px 24px; border: 0.5px solid rgba(255,255,255,0.2); color: #E8E8F0; font-size: 14px; font-weight: 500; border-radius: 8px; text-decoration: none; }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.4); }
+  .stats { border-top: 0.5px solid rgba(255,255,255,0.06); border-bottom: 0.5px solid rgba(255,255,255,0.06); padding: 2.5rem 2rem; }
+  .stats-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 2rem; }
+  .stat-num { font-size: 2rem; font-weight: 700; color: #A78BFA; letter-spacing: -1px; }
+  .stat-label { font-size: 11px; color: rgba(232,232,240,0.4); margin-top: 2px; text-transform: uppercase; letter-spacing: 1px; }
+  section { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; }
+  .section-eyebrow { font-size: 11px; font-weight: 600; color: #A78BFA; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .section-title { font-size: 1.9rem; font-weight: 700; color: #F0F0F8; letter-spacing: -0.8px; margin-bottom: 0.5rem; }
+  .section-sub { font-size: 13px; color: rgba(232,232,240,0.4); margin-bottom: 2.5rem; }
+  .delivery-banner { background: rgba(167,139,250,0.06); border: 0.5px solid rgba(167,139,250,0.2); border-radius: 14px; padding: 1.5rem 2rem; margin-bottom: 2.5rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+  .delivery-label { font-size: 11px; color: #A78BFA; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+  .delivery-val { font-size: 13px; color: rgba(232,232,240,0.65); line-height: 1.5; }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .project-card { background: rgba(255,255,255,0.03); border: 0.5px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.5rem; display: block; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+  .project-card:hover { border-color: rgba(167,139,250,0.3); background: rgba(167,139,250,0.04); }
+  .project-card.wide { grid-column: 1 / -1; }
+  .project-badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 100px; margin-bottom: 1rem; letter-spacing: 1px; text-transform: uppercase; }
+  .badge-live { background: rgba(16,185,129,0.12); color: #34D399; border: 0.5px solid rgba(52,211,153,0.2); }
+  .badge-scale { background: rgba(167,139,250,0.12); color: #A78BFA; border: 0.5px solid rgba(167,139,250,0.2); }
+  .badge-security { background: rgba(251,146,60,0.12); color: #FB923C; border: 0.5px solid rgba(251,146,60,0.2); }
+  .badge-web3 { background: rgba(56,189,248,0.12); color: #38BDF8; border: 0.5px solid rgba(56,189,248,0.2); }
+  .badge-freelance { background: rgba(244,114,182,0.12); color: #F472B6; border: 0.5px solid rgba(244,114,182,0.2); }
+  .badge-oss { background: rgba(74,222,128,0.1); color: #4ADE80; border: 0.5px solid rgba(74,222,128,0.2); }
+  .project-title { font-size: 1.05rem; font-weight: 600; color: #F0F0F8; margin-bottom: 0.5rem; }
+  .project-role { font-size: 11px; color: rgba(167,139,250,0.7); margin-bottom: 0.5rem; font-weight: 500; }
+  .project-desc { font-size: 13px; color: rgba(232,232,240,0.5); line-height: 1.65; margin-bottom: 1rem; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.75rem; }
+  .stack-tag { font-size: 11px; padding: 3px 8px; border-radius: 4px; background: rgba(255,255,255,0.05); color: rgba(232,232,240,0.45); }
+  .play-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.75rem; }
+  .play-link { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #A78BFA; text-decoration: none; padding: 4px 10px; border: 0.5px solid rgba(167,139,250,0.25); border-radius: 6px; transition: background 0.2s; }
+  .play-link:hover { background: rgba(167,139,250,0.1); }
+  .apps-category { margin-bottom: 2.5rem; }
+  .apps-category-title { font-size: 13px; font-weight: 600; color: rgba(232,232,240,0.5); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 0.5px solid rgba(255,255,255,0.06); }
+  .app-row { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; background: rgba(255,255,255,0.02); border: 0.5px solid rgba(255,255,255,0.06); border-radius: 10px; margin-bottom: 8px; gap: 1rem; }
+  .app-row:hover { border-color: rgba(167,139,250,0.2); background: rgba(167,139,250,0.03); }
+  .app-name { font-size: 14px; font-weight: 500; color: #F0F0F8; min-width: 160px; }
+  .app-desc { font-size: 12px; color: rgba(232,232,240,0.4); flex: 1; }
+  .app-links { display: flex; gap: 8px; flex-shrink: 0; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+  .skill-group { background: rgba(255,255,255,0.03); border: 0.5px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 1.25rem; }
+  .skill-group-title { font-size: 11px; font-weight: 600; color: #A78BFA; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.75rem; }
+  .skill-item { font-size: 13px; color: rgba(232,232,240,0.65); display: block; padding: 3px 0; }
+  .contact-card { background: rgba(167,139,250,0.05); border: 0.5px solid rgba(167,139,250,0.2); border-radius: 16px; padding: 3rem; text-align: center; }
+  .contact-title { font-size: 1.8rem; font-weight: 700; color: #F0F0F8; margin-bottom: 0.75rem; letter-spacing: -0.5px; }
+  .contact-sub { font-size: 14px; color: rgba(232,232,240,0.45); margin-bottom: 2rem; }
+  .contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .contact-link { padding: 9px 20px; border: 0.5px solid rgba(255,255,255,0.15); border-radius: 8px; color: rgba(232,232,240,0.75); font-size: 13px; text-decoration: none; transition: all 0.2s; }
+  .contact-link:hover { border-color: #A78BFA; color: #A78BFA; }
+  @media (max-width: 600px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.wide { grid-column: auto; }
+    .delivery-banner { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .app-desc { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">DV</div>
+  <div class="nav-links">
+    <a href="#android">Android</a>
+    <a href="#flutter">Flutter Apps</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">Senior Android Engineer · 12 Years</div>
+  <h1 class="hero-title">Building apps that ship<br>at <span>10M+ scale</span></h1>
+  <p class="hero-sub">12 years of Android engineering — from AES encryption and Web3 wallets to leading full-cycle delivery of 10+ Flutter apps across mobility, home services, events, and social. I own the entire stack: architecture, code, Play Store, and client.</p>
+  <div class="hero-tags">
+    <span class="tag">Kotlin</span>
+    <span class="tag">Jetpack Compose</span>
+    <span class="tag">Coroutines</span>
+    <span class="tag">Flutter</span>
+    <span class="tag">MVVM · Clean Arch</span>
+    <span class="tag">Node.js</span>
+    <span class="tag">AWS</span>
+    <span class="tag">Play Store</span>
+  </div>
+  <div class="hero-cta">
+    <a href="mailto:deepkvermanitt@gmail.com" class="btn-primary">Hire me</a>
+    <a href="https://github.com/deepkvermanitt" class="btn-outline" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/deep-verma-a0020215/" class="btn-outline" target="_blank">LinkedIn</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div><div class="stat-num">12</div><div class="stat-label">Years Android</div></div>
+    <div><div class="stat-num">10M+</div><div class="stat-label">Users at scale</div></div>
+    <div><div class="stat-num">10+</div><div class="stat-label">Apps on Play Store</div></div>
+    <div><div class="stat-num">4</div><div class="stat-label">App categories</div></div>
+    <div><div class="stat-num">NIT</div><div class="stat-label">Trichy Graduate</div></div>
+  </div>
+</div>
+
+<!-- ANDROID SECTION -->
+<section id="android">
+  <div class="section-eyebrow">Core Engineering</div>
+  <div class="section-title">Android & Backend</div>
+  <div class="section-sub">Production Kotlin/Android work — built and architected hands-on</div>
+
+  <div class="projects-grid">
+
+    <div class="project-card wide">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start;">
+        <div>
+          <span class="project-badge badge-security">Security · 10M+ users</span>
+          <div class="project-title">6-layer AES Encryption SDK</div>
+          <div class="project-role">Solo Engineer</div>
+          <p class="project-desc">Custom 6-layer AES encryption architecture protecting sensitive data in a 10M+ user production app. Built as an internal SDK with Android Keystore integration. Zero reported breaches across the full product lifecycle.</p>
+          <div class="project-stack">
+            <span class="stack-tag">Kotlin</span>
+            <span class="stack-tag">AES-256</span>
+            <span class="stack-tag">Android Keystore</span>
+            <span class="stack-tag">Custom SDK</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1.25rem; padding-top:0.5rem;">
+          <div style="border-left:2px solid rgba(167,139,250,0.3); padding-left:1rem;">
+            <div style="font-size:1.3rem; font-weight:700; color:#A78BFA;">10M+</div>
+            <div style="font-size:11px; color:rgba(232,232,240,0.4);">Users protected in production</div>
+          </div>
+          <div style="border-left:2px solid rgba(167,139,250,0.3); padding-left:1rem;">
+            <div style="font-size:1.3rem; font-weight:700; color:#A78BFA;">6 layers</div>
+            <div style="font-size:11px; color:rgba(232,232,240,0.4);">Custom AES encryption depth</div>
+          </div>
+          <div style="border-left:2px solid rgba(167,139,250,0.3); padding-left:1rem;">
+            <div style="font-size:1.3rem; font-weight:700; color:#A78BFA;">0 breaches</div>
+            <div style="font-size:11px; color:rgba(232,232,240,0.4);">Across full product lifecycle</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge badge-web3">Web3</span>
+      <div class="project-title">Web3 Wallet — Shamir's Secret Sharing</div>
+      <div class="project-role">Solo Engineer</div>
+      <p class="project-desc">Threshold-based private key recovery in a non-custodial Android crypto wallet. No single point of failure for key backup.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Kotlin</span>
+        <span class="stack-tag">Web3j</span>
+        <span class="stack-tag">Shamir SSS</span>
+        <span class="stack-tag">Cryptography</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge badge-scale">Scale</span>
+      <div class="project-title">XMPP Real-time Chat SDK</div>
+      <div class="project-role">Solo Engineer</div>
+      <p class="project-desc">Production XMPP chat SDK with finite state machine for connection lifecycle — online/offline sync, message queuing, and read receipts built from scratch.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Kotlin</span>
+        <span class="stack-tag">XMPP / Smack</span>
+        <span class="stack-tag">State Machine</span>
+        <span class="stack-tag">Coroutines</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge badge-freelance">Freelance</span>
+      <div class="project-title">Nubbu — Event Platform</div>
+      <div class="project-role">Full-stack · Solo</div>
+      <p class="project-desc">Full-stack event booking platform. Node.js backend with Luma Events integration, Direct Pass system, WhatsApp OTP auth, and Flutter frontend.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Flutter</span>
+        <span class="stack-tag">Node.js</span>
+        <span class="stack-tag">AWS</span>
+        <span class="stack-tag">WhatsApp API</span>
+        <span class="stack-tag">PM2</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge badge-oss">Open Source</span>
+      <div class="project-title">NewsApp MVVM</div>
+      <div class="project-role">Solo Engineer</div>
+      <p class="project-desc">Production-grade Android news app showcasing clean architecture — MVVM, Room DB, Coroutines, Hilt DI, Retrofit, and Jetpack Compose.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Kotlin</span>
+        <span class="stack-tag">Compose</span>
+        <span class="stack-tag">Room</span>
+        <span class="stack-tag">Hilt</span>
+        <span class="stack-tag">Coroutines</span>
+      </div>
+      <div class="play-links">
+        <a class="play-link" href="https://github.com/deepkvermanitt" target="_blank">↗ View on GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FLUTTER APPS SECTION -->
+<section id="flutter" style="padding-top:0;">
+  <div class="section-eyebrow">Tech Lead & Delivery</div>
+  <div class="section-title">Flutter App Portfolio</div>
+  <div class="section-sub">Architecture decisions, client management, team leadership & end-to-end Play Store delivery</div>
+
+  <div class="delivery-banner">
+    <div>
+      <div class="delivery-label">Architecture & Planning</div>
+      <div class="delivery-val">Feature logic, tech stack decisions, sprint planning with client</div>
+    </div>
+    <div>
+      <div class="delivery-label">Play Store Ownership</div>
+      <div class="delivery-val">Console setup, graphics, ASO copywriting, compliance & publishing</div>
+    </div>
+    <div>
+      <div class="delivery-label">Client Management</div>
+      <div class="delivery-val">Direct client calls, requirement gathering, delivery sign-off</div>
+    </div>
+  </div>
+
+  <div class="apps-category">
+    <div class="apps-category-title">🚕 Mobility — White-label Taxi & Chauffeur</div>
+    <div class="app-row">
+      <div class="app-name">Wayvers — Passenger</div>
+      <div class="app-desc">Ride booking app · real-time tracking · OTP auth</div>
+      <div class="app-links"><a class="play-link" href="https://play.google.com/store/apps/details?id=com.passenger.wayvers" target="_blank">↗ Play Store</a></div>
+    </div>
+    <div class="app-row">
+      <div class="app-name">Wayvers — Driver</div>
+      <div class="app-desc">Driver-side app · trip management · earnings dashboard</div>
+      <div class="app-links"><a class="play-link" href="https://play.google.com/store/apps/details?id=com.driver.wayvers" target="_blank">↗ Play Store</a></div>
+    </div>
+    <div class="app-row">
+      <div class="app-name">Tmex — User</div>
+      <div class="app-desc">White-label taxi redeployment · second client brand</div>
+      <div class="app-links"><a class="play-link" href="https://play.google.com/store/apps/details?id=com.user.tmex" target="_blank">↗ Play Store</a></div>
+    </div>
+    <div class="app-row">
+      <div class="app-name">Tmex — Driver</div>
+      <div class="app-desc">Driver app · Tmex brand · same white-label architecture</div>
+      <div class="app-links"><a class="play-link" href="https://play.google.com/store/apps/details?id=com.driver.tmex" target="_blank">↗ Play Store</a></div>
+    </div>
+    <div class="app-row">
+      <div class="app-name">Chauffeur — User</div>
+      <div class="app-desc">Premium chauffeur booking · user-side app</div>
+      <div class="app-links"><a class="play-link" href="https://play.google.com/store/apps/details?id=com.guardsecurity.app" target="_blank">↗ Play Store</a></div>
+    </div>
+    <div class="app-row">
+      <div class="app-name">Chauffeur — Driver</div>
+      <div class="app-desc">Premium chauffeur booking · driver-side app</div>
+      <div class="app-links"><a class="play-link" href="https://play.google.com/store/apps/details?id=com.security.guard.app" target="_blank">↗ Play Store</a></div>
+    </div>
+  </div>
+
+  <div class="apps-category">
+    <div class="apps-category-title">🏠 On-demand Services</div>
+    <div class="app-row">
+      <div class="app-name">Home Services — User</div>
+      <div class="app-desc">Plumbing, cleaning, electricals · booking + real-time status + payments</div>
+      <div class="app-links"><a class="play-link" href="https://play.google.com/store/apps/details?id=com.app.homeserviceuser" target="_blank">↗ Play Store</a></div>
+    </div>
+  </div>
+
+  <div class="apps-category">
+    <div class="apps-category-title">🎉 Events</div>
+    <div class="app-row">
+      <div class="app-name">BIIA Events</div>
+      <div class="app-desc">Event discovery and management app for BIIA community</div>
+      <div class="app-links"><a class="play-link" href="https://play.google.com/store/apps/details?id=com.app.biia" target="_blank">↗ Play Store</a></div>
+    </div>
+  </div>
+
+  <div class="apps-category">
+    <div class="apps-category-title">💬 Social</div>
+    <div class="app-row">
+      <div class="app-name">LikePlay — Dating</div>
+      <div class="app-desc">Social dating app · profiles, matching, real-time chat</div>
+      <div class="app-links"><a class="play-link" href="https://play.google.com/store/apps/details?id=com.sfs.likeplay" target="_blank">↗ Play Store</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="padding-top:0;">
+  <div class="section-eyebrow">Expertise</div>
+  <div class="section-title">Technical skills</div>
+  <div class="section-sub">12 years of hands-on production experience</div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Android Core</div>
+      <span class="skill-item">Kotlin · Java</span>
+      <span class="skill-item">Jetpack Compose</span>
+      <span class="skill-item">Coroutines · Flow</span>
+      <span class="skill-item">ViewModel · LiveData</span>
+      <span class="skill-item">Room · DataStore</span>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Architecture</div>
+      <span class="skill-item">MVVM · Clean Arch</span>
+      <span class="skill-item">MVI · MVP</span>
+      <span class="skill-item">Hilt · Dagger 2</span>
+      <span class="skill-item">Modularization</span>
+      <span class="skill-item">Server-driven UI</span>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Networking & Data</div>
+      <span class="skill-item">Retrofit · OkHttp</span>
+      <span class="skill-item">WebSocket · XMPP</span>
+      <span class="skill-item">GraphQL · REST</span>
+      <span class="skill-item">Kafka · Redis</span>
+      <span class="skill-item">Firebase · FCM</span>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Delivery & Leadership</div>
+      <span class="skill-item">Play Store — end to end</span>
+      <span class="skill-item">ASO & Store Graphics</span>
+      <span class="skill-item">Client Management</span>
+      <span class="skill-item">Team Leadership</span>
+      <span class="skill-item">Node.js · AWS · Docker</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:0;">
+  <div class="contact-card">
+    <div class="contact-title">Available for new roles</div>
+    <p class="contact-sub">Targeting SDE-2 / SDE-3 IC roles at product companies · Open to Noida, Bangalore & remote</p>
+    <div class="contact-links">
+      <a href="mailto:deepkvermanitt@gmail.com" class="contact-link">✉ Email</a>
+      <a href="https://www.linkedin.com/in/deep-verma-a0020215/" target="_blank" class="contact-link">LinkedIn</a>
+      <a href="https://github.com/deepkvermanitt" target="_blank" class="contact-link">GitHub</a>
+      <a href="tel:+917042232923" class="contact-link">📞 +91 70422 32923</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
